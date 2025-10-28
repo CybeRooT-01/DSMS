@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header}"></head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>Système de Gestion des Ventes Distribuées</h1>
+        </header>
+
+        <div class="error-container">
+            <div class="error-icon">⚠️</div>
+            <h2 class="error-title" th:text="${errorTitle} ?: 'Erreur'">Erreur</h2>
+            <p class="error-message" th:text="${errorMessage} ?: 'Une erreur s\'est produite'">
+                Une erreur s'est produite
+            </p>
+            
+            <div class="error-details" th:if="${errorDetails}">
+                <h3>Détails techniques:</h3>
+                <pre th:text="${errorDetails}"></pre>
+            </div>
+
+            <div class="error-actions">
+                <a href="/" class="btn btn-primary">Retour à l'accueil</a>
+            </div>
+        </div>
+
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+
+    <style>
+        .error-container {
+            text-align: center;
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .error-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+        }
+
+        .error-title {
+            color: #dc3545;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .error-message {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .error-details {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .error-details h3 {
+            color: #495057;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .error-details pre {
+            background: white;
+            padding: 15px;
+            border-radius: 3px;
+            overflow-x: auto;
+            font-size: 0.9em;
+            color: #dc3545;
+        }
+
+        .error-actions {
+            margin-top: 30px;
+        }
+
+        .error-actions .btn {
+            display: inline-block;
+            text-decoration: none;
+        }
+    </style>
+</body>
+</html>

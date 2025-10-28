@@ -1,0 +1,84 @@
+spring:
+  # Multi-DataSource Configuration for Development
+  datasource:
+    dakar:
+      jdbc-url: jdbc:mysql://localhost:3600/ventes_dakar
+      username: root
+      password: ${DB_PASSWORD:cyberoot}
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      hikari:
+        maximum-pool-size: 5
+        minimum-idle: 2
+        connection-timeout: 20000
+    thies:
+      jdbc-url: jdbc:mysql://localhost:3600/ventes_thies
+      username: root
+      password: ${DB_PASSWORD:cyberoot}
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      hikari:
+        maximum-pool-size: 5
+        minimum-idle: 2
+        connection-timeout: 20000
+    stlouis:
+      jdbc-url: jdbc:mysql://localhost:3600/ventes_stlouis
+      username: root
+      password: ${DB_PASSWORD:cyberoot}
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      hikari:
+        maximum-pool-size: 5
+        minimum-idle: 2
+        connection-timeout: 20000
+  
+  # JPA Configuration for Development
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        use_sql_comments: true
+  
+  # Flyway Configuration for Development
+  flyway:
+    enabled: false
+    baseline-on-migrate: true
+    baseline-version: "0"
+    validate-on-migrate: true
+    out-of-order: false
+
+  # Thymeleaf Configuration for Development
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+
+# Server Configuration for Development
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: always
+    include-exception: true
+
+sync:
+  interval: ${SYNC_INTERVAL:10000} # 10 seconds for faster testing in dev
+  enabled: ${SYNC_ENABLED:true}
+
+# Logging Configuration for Development
+logging:
+  level:
+    root: INFO
+    com.example.dsms: DEBUG
+    com.example.dsms.service.SyncService: DEBUG
+    com.example.dsms.service.MultiVenteService: DEBUG
+    com.example.dsms.config: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.jdbc: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

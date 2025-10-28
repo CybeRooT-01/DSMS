@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/header :: header}"></head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1>Système de Gestion des Ventes Distribuées</h1>
+            <p class="subtitle">Base de données distribuée avec synchronisation automatique</p>
+        </header>
+
+        <!-- Messages flash -->
+        <div th:if="${success}" class="alert alert-success">
+            <span th:text="${success}"></span>
+        </div>
+        <div th:if="${error}" class="alert alert-error">
+            <span th:text="${error}"></span>
+        </div>
+        <div th:if="${warning}" class="alert alert-warning">
+            <span th:text="${warning}"></span>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total des ventes</h3>
+                <p class="stat-number" th:text="${totalVentes}">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Dakar</h3>
+                <p class="stat-number" th:text="${dakarCount}">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Thiès</h3>
+                <p class="stat-number" th:text="${thiesCount}">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Saint-Louis</h3>
+                <p class="stat-number" th:text="${stlouisCount}">0</p>
+            </div>
+        </div>
+
+        <!-- Formulaire d'ajout de vente -->
+        <div class="form-section">
+            <h2>Ajouter une nouvelle vente</h2>
+            <form th:action="@{/ventes}" th:object="${nouvelleVente}" method="post" class="vente-form">
+                <div class="form-group">
+                    <label for="dateVente">Date de vente:</label>
+                    <input type="date" id="dateVente" th:field="*{dateVente}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="produit">Produit:</label>
+                    <input type="text" id="produit" th:field="*{produit}" placeholder="Nom du produit" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="montant">Montant (FCFA):</label>
+                    <input type="number" id="montant" th:field="*{montant}" step="0.01" min="0" placeholder="0.00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="region">Région:</label>
+                    <select id="region" th:field="*{region}" required>
+                        <option value="">-- Sélectionner une région --</option>
+                        <option th:each="region : ${regions}" th:value="${region}" th:text="${region}"></option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Ajouter la vente</button>
+            </form>
+        </div>
+
+        <!-- Bouton de synchronisation manuelle -->
+        <div class="sync-section">
+            <h2>Synchronisation</h2>
+            <form th:action="@{/sync}" method="post" style="display: inline;">
+                <button type="submit" class="btn btn-sync">🔄 Synchroniser maintenant</button>
+            </form>
+            <p class="sync-info">La synchronisation automatique s'exécute toutes les 30 secondes</p>
+        </div>
+
+        <!-- Liste des ventes -->
+        <div class="ventes-section">
+            <h2>Liste consolidée des ventes</h2>
+            
+            <div th:if="${ventes.isEmpty()}" class="empty-state">
+                <p>Aucune vente enregistrée. Ajoutez votre première vente ci-dessus.</p>
+            </div>
+
+            <table th:unless="${ventes.isEmpty()}" class="ventes-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Produit</th>
+                        <th>Montant</th>
+                        <th>Région</th>
+                        <th>Dernière mise à jour</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="vente : ${ventes}">
+                        <td th:text="${#temporals.format(vente.dateVente, 'dd/MM/yyyy')}"></td>
+                        <td th:text="${vente.produit}"></td>
+                        <td th:text="${#numbers.formatDecimal(vente.montant, 0, 'COMMA', 2, 'POINT')} + ' FCFA'"></td>
+                        <td>
+                            <span class="region-badge" th:classappend="${'region-' + vente.region.toLowerCase()}" 
+                                  th:text="${vente.region}"></span>
+                        </td>
+                        <td th:text="${#temporals.format(vente.updatedAt, 'dd/MM/yyyy HH:mm:ss')}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:replace="~{fragments/footer :: footer}"></div>
+    </div>
+</body>
+</html>

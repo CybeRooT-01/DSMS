@@ -1,0 +1,79 @@
+spring:
+  # Multi-DataSource Configuration for Testing
+  datasource:
+    dakar:
+      url: jdbc:h2:mem:test_dakar;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+      username: sa
+      password: 
+      driver-class-name: org.h2.Driver
+      hikari:
+        maximum-pool-size: 5
+        minimum-idle: 1
+        connection-timeout: 10000
+    thies:
+      url: jdbc:h2:mem:test_thies;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+      username: sa
+      password: 
+      driver-class-name: org.h2.Driver
+      hikari:
+        maximum-pool-size: 5
+        minimum-idle: 1
+        connection-timeout: 10000
+    stlouis:
+      url: jdbc:h2:mem:test_stlouis;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+      username: sa
+      password: 
+      driver-class-name: org.h2.Driver
+      hikari:
+        maximum-pool-size: 5
+        minimum-idle: 1
+        connection-timeout: 10000
+  
+  # JPA Configuration for Testing
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+        use_sql_comments: true
+  
+  # Flyway Configuration for Testing
+  flyway:
+    enabled: false
+
+  # Thymeleaf Configuration for Testing
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+
+# Server Configuration for Testing
+server:
+  port: 0  # Random port for testing
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: always
+    include-exception: true
+
+# Synchronization Configuration for Testing
+sync:
+  interval: ${SYNC_INTERVAL:1000} # 1 second for fast testing
+  enabled: ${SYNC_ENABLED:false} # Disabled by default for unit tests
+
+# Logging Configuration for Testing
+logging:
+  level:
+    root: INFO
+    com.example.dsms: DEBUG
+    com.example.dsms.service.SyncService: DEBUG
+    com.example.dsms.service.MultiVenteService: DEBUG
+    org.springframework.web: INFO
+    org.springframework.jdbc: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
