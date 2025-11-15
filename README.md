@@ -1,6 +1,6 @@
 # Distributed Database Sync System (DSMS)
 
-Système de base de données distribuée avec synchronisation automatique utilisant Spring Boot 3.x et Java 21. Ce projet démontre les principes de cohérence éventuelle dans un environnement distribué avec trois bases de données régionales (Dakar, Thiès, Saint-Louis).
+Système de base de données distribuée avec synchronisation automatique utilisant Spring Boot 3.2.0 et Java 21. Ce projet démontre les principes de cohérence éventuelle dans un environnement distribué avec trois bases de données régionales (Dakar, Thiès, Saint-Louis).
 
 
 ## Table des Matières
